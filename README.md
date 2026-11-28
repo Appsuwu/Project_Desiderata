@@ -1,4 +1,4 @@
-# CCBS
+# Project Desiderata - CCBS
 Class: COT5615 Math for Intelligent Systems
 Project: Convex Classification Beyond Softmax
 
