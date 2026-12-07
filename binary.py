@@ -21,7 +21,7 @@ def objective(x, y, w, lam):
 # end of given equation into code
 
 # students must derive and implement the Hessian-vector product
-# Evangeline - has the derivation in notes
+# derivation in notes - Evangeline 
 
 # get sigmoid or z
 # 1 / (1 + np.exp(-u))
@@ -30,7 +30,7 @@ def sigmoid(u):
     return 1 / (1 + np.exp(-u))
 
 
-# Gradient
+# Gradient/slope i guess
 def gradient(x, y, w, lam):
 
     # calculate probabilities -> array
@@ -40,15 +40,34 @@ def gradient(x, y, w, lam):
     R = np.ones_like(w)
     R[-1] = 0
 
-    # calculate gradient -> aka 
+    # calculate gradient
     grad = x.T @ (z - y) + lam * R * w
     # using x.T since x is an array so its the sum of them
 
     return grad
 
+def hessian_vector_product(w, v, x, y, lam):
 
+    # calculate probabilities -> array
+    z = sigmoid(x @ w)
 
+    # calculate sigmoid derivative (down 1)
+    # derived in notes - Evangeline
+    s = z * (1 - z)
+    # should be diagonal but same calculation without it
 
+    # multiply with vector v overall
+    Xv = x @ v
+    result = s * Xv
+
+    # d/dw of X transpose (zi - yi)
+    Hv = x.T @ result
+
+    # removal of bias ":-1" and the lamada*R*v cacluation
+    Hv[:-1] += lam * v[:-1]
+
+    # yay we get the hessian vector product without a hessian formed needed
+    return Hv
 
 
 
