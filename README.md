@@ -10,7 +10,7 @@ Members:
 
 ## Deliverables
 1. A mathematical report deriving every objective, gradient, and Hessian–vector product.
-        Linked: https://docs.google.com/document/d/1jzifDWmAdxfleHvMmru_JIUv9kZKQq_QdSRFQNtYD1w/edit?usp=sharing
+        Linked: https://www.overleaf.com/project/6b16ed993c5e02cfeb83f64a/share#d8dce5be5cc89b81d98c44e84839b8ad6d83b8df3e1e40b9
 2. A self-contained implementation of binary and multiclass Newton–CG. Optimization libraries may be
 used for verification, but not as the primary implementation.
 3. Gradients, Hessian–vector products and the gauge implementation in multi-class.
