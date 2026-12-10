@@ -40,42 +40,44 @@ def report(name, info):
     print(f"Final gradient norm = {info['grad_norm']}")
     print(f"Wall clock time = {info['time']}")
 
-lam = 1.0
-# binary tasks
-X, y = load_digits(return_X_y=True)
-keep = y <= 1                           # digits 0 versus 1
-binary_tasks = [("Digits 0 vs 1", X[keep], y[keep]),
-                ("Breast Cancer",) + load_breast_cancer(return_X_y=True)]
-
-for name, X, y in binary_tasks:
-    X_train, X_test, y_train, y_test = prepare(X, y)
-    for activation in ("sigmoid", "atan"):
-        model = BinaryModel(X_train, y_train, lam, activation=activation)
-        w, info = newton_cg(model, np.zeros(X_train.shape[1]))
-        accuracy = np.mean((X_test @ w > 0) == y_test)
-        report(f"{name}, {activation}", info)
+def main():
+    lam = 1.0
+    # binary tasks
+    X, y = load_digits(return_X_y=True)
+    keep = y <= 1                           # digits 0 versus 1
+    binary_tasks = [("Digits 0 vs 1", X[keep], y[keep]),
+                    ("Breast Cancer",) + load_breast_cancer(return_X_y=True)]
+    for name, X, y in binary_tasks:
+        X_train, X_test, y_train, y_test = prepare(X, y)
+        for activation in ("sigmoid", "atan"):
+            model = BinaryModel(X_train, y_train, lam, activation=activation)
+            w, info = newton_cg(model, np.zeros(X_train.shape[1]))
+            accuracy = np.mean((X_test @ w > 0) == y_test)
+            report(f"{name}, {activation}", info)
+            print(f"test accuracy: {accuracy}")
+            if activation == "sigmoid":
+                train_ll = log_loss(y_train, model.activation(X_train @ w))
+                test_ll = log_loss(y_test, model.activation(X_test @ w))
+                print(f"train log loss: {train_ll:.6f}")
+                print(f"test log loss: {test_ll:.6f}")
+            print("="*50)
+    # multiclass tasks
+    for name, loader in [("Digits (10 classes)", load_digits), ("Wine", load_wine)]:
+        X, y = loader(return_X_y=True)
+        K = len(np.unique(y))
+        X_train, X_test, y_train, y_test = prepare(X, y)
+        model = MulticlassSoftmax(X_train, one_hot(y_train, K), lam)
+        W, info = newton_cg(model, np.zeros((X_train.shape[1], K)))
+        report(name, info)
+        accuracy = np.mean(np.argmax(X_test @ W, axis=1) == y_test)
         print(f"test accuracy: {accuracy}")
-        if activation == "sigmoid":
-            train_ll = log_loss(y_train, model.activation(X_train @ w))
-            test_ll = log_loss(y_test, model.activation(X_test @ w))
-            print(f"train log loss: {train_ll:.6f}")
-            print(f"test log loss: {test_ll:.6f}")
+        labels = np.arange(K)
+        train_ll = log_loss(y_train, model.softmax_rows(X_train @ W), labels=labels)
+        test_ll = log_loss(y_test, model.softmax_rows(X_test @ W), labels=labels)
+        print(f"train log loss: {train_ll:.6f}")
+        print(f"test log loss: {test_ll:.6f}")
         print("="*50)
 
-# multiclass tasks
-for name, loader in [("Digits (10 classes)", load_digits), ("Wine", load_wine)]:
-    X, y = loader(return_X_y=True)
-    K = len(np.unique(y))
-    X_train, X_test, y_train, y_test = prepare(X, y)
 
-    model = MulticlassSoftmax(X_train, one_hot(y_train, K), lam)
-    W, info = newton_cg(model, np.zeros((X_train.shape[1], K)))
-    report(name, info)
-    accuracy = np.mean(np.argmax(X_test @ W, axis=1) == y_test)
-    print(f"test accuracy: {accuracy}")
-    labels = np.arange(K)
-    train_ll = log_loss(y_train, model.softmax_rows(X_train @ W), labels=labels)
-    test_ll = log_loss(y_test, model.softmax_rows(X_test @ W), labels=labels)
-    print(f"train log loss: {train_ll:.6f}")
-    print(f"test log loss: {test_ll:.6f}")
-    print("="*50)
+if __name__ == "__main__":
+    main()
