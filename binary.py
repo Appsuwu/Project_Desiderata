@@ -1,77 +1,97 @@
-# The inner conjugate-gradient iteration must use Hessian–vector products
-# The full Hessian should not be formed.
+# load required libraries 
 import numpy as np
 
-# Standard sigmoid model
-def objective(x, y, w, lam):
+# Binary model with a choice of activation: "sigmoid" (standard) or "atan" (nonstandard)
+class BinaryModel:
+    def __init__(self, x, y, lam, activation="sigmoid"):
+        assert activation in ("sigmoid", "atan"), "activation must be 'sigmoid' or 'atan'"
+        self.x = np.asarray(x, dtype=float)
+        assert np.allclose(self.x[:, -1], 1.0), "last column of x must be the bias column of ones"
+        self.y = np.asarray(y, dtype=float)
+        self.lam = float(lam)
+        self.activation_name = activation
+        self.s = None        # activation derivative, cached by gradient()
 
-    # u = w transpose x
-    u = w @ x
+        # Evaluation counters
+        self.n_obj = 0
+        self.n_grad = 0
+        self.n_hvp = 0
 
-    # we need the sum of every loss np.sum
+    # get sigmoid
+    def sigmoid(self, u):
+        # to ensure stability a positive number is never exponentiated
+        e = np.exp(-np.abs(u))
+        return np.where(u >= 0, 1 / (1 + e), e / (1 + e))
 
-    # stable implementation (in case of large u and infinity issues)
-    # log(1 + exp(u)) = np.logaddexp(0, u)
-    loss = np.sum(np.logaddexp(0, u) - y * u)
-    
-    # regularization term (excluding bias term)
-    regularization = (lam / 2) * np.sum(w[:-1] ** 2)
-    
-    return loss + regularization
-# end of given equation into code
+    # phi*(u), the integral of the activation, used in the loss
+    def phi_star(self, u):
+        if self.activation_name == "sigmoid":
+            # stable softplus: log(1 + exp(u)) = np.logaddexp(0, u)
+            return np.logaddexp(0, u)
+        # atan: integral of the activation from 0 to u
+        return u / 2 + u * np.arctan(u) / np.pi - np.log1p(u ** 2) / (2 * np.pi)
 
-# students must derive and implement the Hessian-vector product
-# derivation in notes - Evangeline 
+    def activation(self, u):
+        if self.activation_name == "sigmoid":
+            return self.sigmoid(u)
+        return 0.5 + np.arctan(u) / np.pi
 
-# get sigmoid or z
-# 1 / (1 + np.exp(-u))
-# the probability between 0 and 1 with u varaible
-def sigmoid(u):
-    return 1 / (1 + np.exp(-u))
+    # s = sigma'(u)
+    def activation_derivative(self, u):
+        if self.activation_name == "sigmoid":
+            z = self.sigmoid(u)
+            return z * (1 - z)
+        return 1 / (np.pi * (1 + u ** 2))
 
+    def project(self, v):
+        return v             # no gauge in the binary model
 
-# Gradient/slope i guess
-def gradient(x, y, w, lam):
+    def reset_counters(self):
+        self.n_obj = self.n_grad = self.n_hvp = 0
 
-    # calculate probabilities -> array
-    z = sigmoid(x @ w)
+    def objective(self, w):
+        self.n_obj += 1
 
-    # R to make sure bias isn't included
-    R = np.ones_like(w)
-    R[-1] = 0
+        u = self.x @ w
 
-    # calculate gradient
-    grad = x.T @ (z - y) + lam * R * w
-    # using x.T since x is an array so its the sum of them
+        # loss is phi*(u) - y u for whichever activation was chosen
+        loss = np.sum(self.phi_star(u) - self.y * u)
 
-    return grad
+        # regularization term (excluding bias term)
+        regularization = (self.lam / 2) * np.sum(w[:-1] ** 2)
 
-def hessian_vector_product(w, v, x, y, lam):
+        return loss + regularization
 
-    # calculate probabilities -> array
-    z = sigmoid(x @ w)
+    def gradient(self, w):
+        self.n_grad += 1
 
-    # calculate sigmoid derivative (down 1)
-    # derived in notes - Evangeline
-    s = z * (1 - z)
-    # should be diagonal but same calculation without it
+        u = self.x @ w
 
-    # multiply with vector v overall
-    Xv = x @ v
-    result = s * Xv
+        # calculate probabilities 
+        z = self.activation(u)              
 
-    # d/dw of X transpose (zi - yi)
-    Hv = x.T @ result
+        # calculate activation derivative here once, reused by every HVP at this w
+        self.s = self.activation_derivative(u)
 
-    # removal of bias ":-1" and the lamada*R*v cacluation
-    Hv[:-1] += lam * v[:-1]
+        # R to make sure bias isn't included
+        R = np.ones_like(w)
+        R[-1] = 0
 
-    # yay we get the hessian vector product without a hessian formed needed
-    return Hv
+        # calculate gradient
+        grad = self.x.T @ (z - self.y) + self.lam * R * w
 
+        return grad
 
+    def hvp(self, v):
+        self.n_hvp += 1
 
+        # multiply with vector v overall
+        Xv = self.x @ v
+        result = self.s * Xv
 
+        Hv = self.x.T @ result
 
-# General monotone activation
+        # removal of bias and the lambda*R*v calculation
+        Hv[:-1] += self.lam * v[:-1]
 
+        return Hv
