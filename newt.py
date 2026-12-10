@@ -4,7 +4,7 @@ import numpy as np
 
 
 def inner(A, B):
-    """Entrywise inner product <A, B> = sum_ij A_ij B_ij (= Tr(A^T B))."""
+    """Entrywise inner product <A, B>"""
     return float(np.sum(A * B))
 
 
