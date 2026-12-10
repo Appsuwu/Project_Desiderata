@@ -26,7 +26,7 @@ def conjugate_gradient(hvp, g, eta, max_cg, project, curv_eps=1e-12):
         Hp = project(hvp(p))      # project to remove round-off drift out of the gauge subspace
         pHp = inner(p, Hp)
 
-        # Safeguard 1: negative or near-zero curvature along p.
+        # negative or near-zero curvature along p.
         # Return the step built so far, or steepest descent if this is the first direction.
         if pHp <= curv_eps * inner(p, p):
             if j == 0:
@@ -89,13 +89,13 @@ def newton_cg(model, theta0, tol=1e-6, max_outer=100, max_cg=200,
         total_cg += cg_its
         v = project(v)        # keep the step on the gauge
 
-        # Safeguard 2: v must be a descent direction.
+        # v must be a descent direction.
         slope = inner(g, v)
         if slope >= 0.0:
             v = -g
             slope = -g_norm ** 2
 
-        # Backtracking Armijo line search (objective calls only).
+        # Backtracking Armijo line search
         alpha = 1.0
         accepted = False
         for _ in range(max_backtracks + 1):
