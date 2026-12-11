@@ -1,0 +1,5 @@
+task,features_without_bias,features_with_bias,train_counts,test_counts
+Digits 0 vs 1,64,65,"133, 137","45, 45"
+Breast Cancer,30,31,"159, 267","53, 90"
+Digits 10 classes,64,65,"133, 136, 133, 137, 136, 136, 136, 134, 131, 135","45, 46, 44, 46, 45, 46, 45, 45, 43, 45"
+Wine,13,14,"44, 53, 36","15, 18, 12"

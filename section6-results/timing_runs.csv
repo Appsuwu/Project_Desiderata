@@ -1,0 +1,91 @@
+task,method,repeat,fit_ms
+Digits 0 vs 1,own-newton-cg,1,2.6960000104736537
+Digits 0 vs 1,own-newton-cg,2,2.1572999976342544
+Digits 0 vs 1,own-newton-cg,3,2.0880000083707273
+Digits 0 vs 1,own-newton-cg,4,2.0886999991489574
+Digits 0 vs 1,own-newton-cg,5,2.0814000017708167
+Digits 0 vs 1,saga,1,134.51509999867994
+Digits 0 vs 1,saga,2,132.9474000085611
+Digits 0 vs 1,saga,3,131.9521999976132
+Digits 0 vs 1,saga,4,130.73269999586046
+Digits 0 vs 1,saga,5,138.36860000446904
+Digits 0 vs 1,newton-cg,1,7.422700000461191
+Digits 0 vs 1,newton-cg,2,3.9068000041879714
+Digits 0 vs 1,newton-cg,3,3.888599996571429
+Digits 0 vs 1,newton-cg,4,4.196199995931238
+Digits 0 vs 1,newton-cg,5,4.182100004982203
+Digits 0 vs 1,lbfgs,1,9.78509998822119
+Digits 0 vs 1,lbfgs,2,2.557100000558421
+Digits 0 vs 1,lbfgs,3,2.4462000001221895
+Digits 0 vs 1,lbfgs,4,2.459899988025427
+Digits 0 vs 1,lbfgs,5,2.5819000002229586
+Digits 0 vs 1,own-atan,1,1.621899995370768
+Digits 0 vs 1,own-atan,2,1.5534999984083697
+Digits 0 vs 1,own-atan,3,1.575400005094707
+Digits 0 vs 1,own-atan,4,1.59200000052806
+Digits 0 vs 1,own-atan,5,1.5607000095769763
+Breast Cancer,own-newton-cg,1,2.825699993991293
+Breast Cancer,own-newton-cg,2,2.6634000096237287
+Breast Cancer,own-newton-cg,3,2.6571999915177003
+Breast Cancer,own-newton-cg,4,2.6553999923635274
+Breast Cancer,own-newton-cg,5,2.638299993122928
+Breast Cancer,saga,1,126.64630000654142
+Breast Cancer,saga,2,126.83580000884831
+Breast Cancer,saga,3,126.02930000866763
+Breast Cancer,saga,4,126.73089999589138
+Breast Cancer,saga,5,126.13770000461955
+Breast Cancer,newton-cg,1,4.804099997272715
+Breast Cancer,newton-cg,2,4.601499997079372
+Breast Cancer,newton-cg,3,4.550199999357574
+Breast Cancer,newton-cg,4,5.0678999978117645
+Breast Cancer,newton-cg,5,5.465900001581758
+Breast Cancer,lbfgs,1,3.166599999531172
+Breast Cancer,lbfgs,2,3.2516000064788386
+Breast Cancer,lbfgs,3,3.194200005964376
+Breast Cancer,lbfgs,4,3.154599995468743
+Breast Cancer,lbfgs,5,3.1568000122206286
+Breast Cancer,own-atan,1,2.282699992065318
+Breast Cancer,own-atan,2,2.2349000064423308
+Breast Cancer,own-atan,3,2.241499998490326
+Breast Cancer,own-atan,4,2.2133000020403415
+Breast Cancer,own-atan,5,2.212200008216314
+Digits 10 classes,own-newton-cg,1,84.55829999002162
+Digits 10 classes,own-newton-cg,2,87.3898999998346
+Digits 10 classes,own-newton-cg,3,83.65100000810344
+Digits 10 classes,own-newton-cg,4,83.36780000536237
+Digits 10 classes,own-newton-cg,5,88.29949999926612
+Digits 10 classes,saga,1,19408.702300002915
+Digits 10 classes,saga,2,19491.59440000949
+Digits 10 classes,saga,3,19424.145700002555
+Digits 10 classes,saga,4,19455.777399998624
+Digits 10 classes,saga,5,19429.19370000891
+Digits 10 classes,newton-cg,1,87.106600010884
+Digits 10 classes,newton-cg,2,86.86399999714922
+Digits 10 classes,newton-cg,3,86.81560000695754
+Digits 10 classes,newton-cg,4,87.66869999817573
+Digits 10 classes,newton-cg,5,86.95259998785332
+Digits 10 classes,lbfgs,1,50.59469999105204
+Digits 10 classes,lbfgs,2,49.55699999118224
+Digits 10 classes,lbfgs,3,49.3653000012273
+Digits 10 classes,lbfgs,4,48.71129999810364
+Digits 10 classes,lbfgs,5,49.0023000020301
+Wine,own-newton-cg,1,4.4064999965485185
+Wine,own-newton-cg,2,3.3101000008173287
+Wine,own-newton-cg,3,3.3017000096151605
+Wine,own-newton-cg,4,3.2730000093579292
+Wine,own-newton-cg,5,3.2592000061413273
+Wine,saga,1,10.208899999270216
+Wine,saga,2,10.53640000463929
+Wine,saga,3,10.373299999628216
+Wine,saga,4,10.26609999826178
+Wine,saga,5,10.256599998683669
+Wine,newton-cg,1,4.49819999630563
+Wine,newton-cg,2,4.411099987919442
+Wine,newton-cg,3,4.402599995955825
+Wine,newton-cg,4,4.692700007581152
+Wine,newton-cg,5,4.647399997338653
+Wine,lbfgs,1,3.257000003941357
+Wine,lbfgs,2,4.101500002434477
+Wine,lbfgs,3,5.35150000359863
+Wine,lbfgs,4,4.59519999276381
+Wine,lbfgs,5,4.37660000170581
