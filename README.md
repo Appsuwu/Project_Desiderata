@@ -44,8 +44,3 @@ fresh results to `section6-results-rerun/`.
 The scikit-learn version is pinned because the Newton--CG work counters observe
 its internal CG routine in a separate, untimed fit. Timed fits use the
 unmodified scikit-learn estimator.
-
-The experimental write-up is in `Experiment_Report.tex` in
-[Overleaf](https://www.overleaf.com/project/6b16ed993c5e02cfeb83f64a).
-The original [Markdown write-up](https://github.com/Appsuwu/Project_Desiderata/blob/82ce864774ef92037703b36849eb2e9443316f56/section6-results/section6_report.md)
-is available in the repository history.
