@@ -4,16 +4,17 @@ Run the benchmark from the repository root.
 
     conda env create -f environment.yml
     conda activate desiderata
-    python main.py --output section6-results
+    python main.py --output section6-results-rerun
 
 The default is five fresh fits per task and solver with a fixed split and one
 numerical thread. Use `--repeats` (at least three) and `--lam` to change the
 configuration. Runtime depends mainly on the SAGA checkpoints for 10-class Digits.
 
-The command generates four CSV files and three PNG figures. The checked-in
-[results](section6-results/) include final metrics, class counts, individual
-timing samples, and convergence checkpoints. Use a separate `--output` directory
-to keep the checked-in results when running the benchmark again.
+The command generates four CSV files and four PNG figures. The
+[Windows run](section6-results/) supplies the standard solver comparison in
+the report. The [macOS run](section6-results-macos/) includes the arctan
+checkpoints and convergence plot used in Figure 4. The command above writes
+fresh results to `section6-results-rerun/`.
 
 The scikit-learn version is pinned because the Newton--CG work counters observe
 its internal CG routine in a separate, untimed fit. Timed fits use the

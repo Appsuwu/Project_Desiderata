@@ -7,4 +7,4 @@ dependencies:
   - scipy=1.11.4
   - scikit-learn=1.2.2
   - matplotlib=3.8.0
-  - threadpoolctl=2.2.0
+  - threadpoolctl=3.6.0

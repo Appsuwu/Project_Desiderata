@@ -246,6 +246,34 @@ def convergence_plots(output, task_names, curves):
         plt.close(fig)
 
 
+def arctan_convergence_plot(output, curves):
+    x_axes = (
+        ("iteration", "Outer Newton iterations"),
+        ("hvp_calls", "Cumulative HVP calls"),
+        ("median_fit_ms", "Median elapsed fit time (ms)"),
+    )
+    task_names = list(dict.fromkeys(point["task"] for point in curves))
+    fig, axes = plt.subplots(len(task_names), len(x_axes), figsize=(12, 7),
+                             sharey="row", squeeze=False)
+
+    for task, row in zip(task_names, axes):
+        points = [point for point in curves if point["task"] == task]
+        best = min(point["train_objective"] for point in points)
+        gaps = [max(point["train_objective"] - best, 1e-12) for point in points]
+
+        for ax, (key, label) in zip(row, x_axes):
+            ax.plot([point[key] for point in points], gaps, marker="o", markersize=3)
+            ax.set(xlabel=label, yscale="log")
+            ax.grid(axis="y", alpha=0.22)
+
+        row[0].set_ylabel(f"{task}\nObjective gap")
+
+    fig.suptitle("Arctan Newton–CG convergence")
+    fig.tight_layout()
+    fig.savefig(output / "convergence_arctan.png", dpi=170)
+    plt.close(fig)
+
+
 def run(output, lam, repeats):
     rows, curves, task_rows, timings = [], [], [], []
     for label, features, classes in datasets():
@@ -274,8 +302,7 @@ def run(output, lam, repeats):
             benchmarks.append(run_own(label, atan, theta0, X_test, y_test, repeats, "own-atan"))
         for row, curve, samples in benchmarks:
             rows.append(row)
-            if row["method"] != "own-atan":
-                curves.extend(curve)
+            curves.extend(curve)
             timings.extend({"task": label, "method": row["method"], "repeat": i,
                             "fit_ms": time * 1000} for i, time in enumerate(samples, 1))
     output.mkdir(parents=True, exist_ok=True)
@@ -283,7 +310,10 @@ def run(output, lam, repeats):
     save_csv(output / "dataset_counts.csv", task_rows)
     save_csv(output / "convergence.csv", curves)
     save_csv(output / "timing_runs.csv", timings)
-    convergence_plots(output, [row["task"] for row in task_rows], curves)
+    standard_curves = [point for point in curves if point["method"] != "own-atan"]
+    arctan_curves = [point for point in curves if point["method"] == "own-atan"]
+    convergence_plots(output, [row["task"] for row in task_rows], standard_curves)
+    arctan_convergence_plot(output, arctan_curves)
 
 
 if __name__ == "__main__":
