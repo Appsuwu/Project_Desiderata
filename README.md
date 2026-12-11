@@ -18,4 +18,5 @@ used for verification, but not as the primary implementation.
 5. Tables and convergence plots comparing all required methods.
 6. A discussion of when the nonstandard activation helps, hurts, or changes calibration, and how its
 derivative affects CG and Newton convergence.
+7. Set up the environment from [environment.yml](environment.yml).
 
