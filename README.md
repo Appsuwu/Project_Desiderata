@@ -45,4 +45,4 @@ The scikit-learn version is pinned because the Newton--CG work counters observe
 its internal CG routine in a separate, untimed fit. Timed fits use the
 unmodified scikit-learn estimator.
 
-The Mathematical Report and Experimental Report can be found in the Report.pdf
+The Mathematical Report and Experimental Report can be found in the [Report](Report.pdf).
